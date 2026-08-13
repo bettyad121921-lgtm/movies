@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Movie stream</title>
+   </head>
+   <style>
+      .logo{
+         display: flex;
+         gap: 10px;
+      }
+      header{
+         height: 850px;
+         width: 100%;
+         background-image:
+         linear-gradient(
+            to right,
+            black 0%,
+            black 20%,
+            transparent 100%
+         ),
+         url(./background.png);
+
+         background-repeat: no-repeat;
+         background-size: cover;
+         background-position: center;
+         box-sizing: border-box;
+      
+         
+        
+      }
+      *{
+         padding: 0;
+         margin: 0;
+         box-sizing: border-box;
+      }
+      
+      a{
+         color: whitesmoke;
+         cursor: pointer;
+         font-size: 20px;
+      }
+      .search-box{
+         margin-left: 70%;
+         display: flex;
+         width: 300px;
+         height: 30px;
+         border-radius:30%;
+         overflow:visible;
+         background: #111820;
+         border-radius: 5px;
+         align-items: center;
+         padding: 0 14px;
+         margin-left: 8px;
+         border-radius: 20px;
+      
+         
+
+      }
+      .search-box input{
+         width: 100%;
+         height: 100%;
+         border: none;
+         outline: none;
+         color: white;
+         font-size: 16px;
+         background: transparent;
+      }
+      .search-box input::placeholder{
+         color: #777;
+      }
+      .sign-up{
+         color: white;
+         background: #111820;
+         padding: 10px 19px;
+         font-size:15px;
+         cursor: pointer;
+         border-radius: 20px;
+      }
+      .container{
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         padding: 10px 10px;
+         gap: 20px;
+         
+
+      }
+      nav{
+         display: flex;
+         gap: 40px;
+         margin-left: 50%;
+         text-decoration: none;
+      }
+      .img{
+         
+            width: 200px;
+            height: 300px;
+            display: flex;
+            width: max-content;
+            animation: scroll 10s linear infinite;
+            margin-top: 80px;
+            scrollbar-width: none;
+           
+            -ms-overflow-style: none;
+            flex-shrink: 0;
+        }
+         @keyframes scroll{
+            0%{
+                transform: translateX(0);
+            }
+            100%{
+                transform: translateX(-50%);
+            }
+        }
+         .all.track{
+            animation-play-state: paused;
+        }
+        .container{
+         overflow: hidden;
+        }
+        body{
+         background-color:black;
+        }
+        .card{
+         
+         gap: 10%;
+         padding: 50px;
+         border-radius: 50px;
+         background-color:#111820;
+         
+         transition: 0.3s;
+         color: aliceblue;
+         margin-top: 5ch;
+         
+         
+         
+        }
+        .card:hover{
+         transform:scale(1.05);
+        }
+        .card img{
+         width: 300px;
+         height: 400px;
+         object-fit: cover;
+         border-radius:20px;
+         
+        }
+        html,body{
+         width: 100%;
+         
+        }
+        .card-info{
+         padding-left:20px;
+        }
+        .cards{
+         overflow: hidden;
+         display: flex;
+         gap: 80px;
+         margin-left: 50px;
+        }
+        .movies-section{
+         display: flex;
+         gap: 70px;
+         overflow:scroll;
+         padding: 100px;
+        }
+
+        .movie-card{
+         position: relative;
+         width: 250px;
+         height: 200px;
+         
+         align-items: center;
+         justify-content: center;
+         display: flex;
+         padding: 50px;
+        
+         
+         
+
+        }
+        
+         
+        
+        .number{
+         position: absolute;
+         left: -70px;
+         bottom: -20px;
+         font-size: 230px;
+         font-weight: 900;
+         line-height: 1;
+         color: #172536;
+         z-index:1 ;
+         opacity: .9;
+         
+
+        }
+        .movie-card img{
+         position: relative;
+         width: 240px;
+         height: 300px;
+         object-fit: cover;
+         border-radius: 20px;
+         z-index: 2;
+         
+        }
+        footer{
+         color: white;
+         text-align: center;
+        }
+        .footer-content p {
+         margin-top: 20px;
+         color:aqua;
+         cursor: pointer;
+         
+        }
+        .footer{
+         display: flex;
+         gap: 200px;
+         margin: 100px;
+         margin-right: 80px;
+        }
+        
+
+     
+      
+      
+   </style>
+   
+      <header id="index">
+         <div class="logo">
+         <img src="./film.png" style="width: 50px; height: 50px; background-color:lightgoldenrodyellow;">
+         <h2 style="margin-top: 10px; color:yellow;">Leeki Watch</h2>
+      </div>
+      <div class="container">
+      
+      <nav>
+         <a href="#index">Home</a>
+         <a href="#movies">Movies</a>
+         <a href="#series">Series</a>
+         <a href="#lists">Lists</a>
+      </nav>
+      
+       <div class="search-box">
+         <input style="color: #777;" type="text" placeholder=" search movies" id="input">
+         <span style="font-size: 25px;margin-left: 100px;color: #777; cursor: pointer;">⌕</span>
+       </div>
+       
+       <div class="sign-up">
+         <a href="./signup.html"><botton style="border-radius: 200px;">sign up</botton></a>
+         
+
+       </div></div>
+       <h1><b style="font-size: 70px; color: white;">Streaming guide for <br/>movies, TV shows</b></h1>
+       <p style="font-size: 16px;color: white;">Find where to stream entertain with LeekiWatch.</p><br/>
+      <button style="background-color: yellow; color:black; font-size: 18px; cursor: pointer;width: 23%;height: 50px;box-shadow: white;margin-left: 30px;border-radius: 30px;margin-top:20px; ">▶ Discover Movies & TV shows</button>
+      <div class="container">
+      <div class="img">
+         
+            <img src="./wici/3cq6c4ixzjvueLP1DLXBO2zwfu7AAjZO5ED1fI2WDWA8gMp_SvNi33Xsj2f8DRrc9tZk-c4FIDyPpqYRS_YuvW4jO8-SmvlWVAsKf8NYX5ygmJgV3yk-LmtPoL2qF8PD0F_WMXJ-6q4z-Q-FeDEqovUMaGI-Muaw4MF8DzrGL77ViYNtT3TGt624RvgnkWSF.jpg">
+            
+               <img src="./wici/r6n2mo2nORk67D-AHEotnn5jGkwia3hq55to1V9CjvCiCDsX9u0UGLYFi-kK-0HXpiKjgH3_JUTQ0pSMaq6N6vZOBcnklIcP9lcKYhwyW0YlvGVlcbQvLCEOUU-O9_aChfNacXnRHGMQdgu_0p5nbXgXwHnX-Jn6OXpP39ZolkHol6SCNCT5yyNic42M532o.jpg">
+                  <img src="./horror/download.webp">
+                  <img src="./wici/WKYeCQ_3PuBf3W9IUTH6YduABBtfaEpXLj9k6w_Taig4P0eg2vgDm5_RhERLuhtcQ0CLW8Z4y71Gk4worcB7nBut8wtglUyulgbcNslGw9zRCDvG5IzdOvtLf5q8ucgyRwjptjgwAWw_rJ_SFKcCMC_REU-1Zvqef9RbIUCuFHk_hIyKns9X-oqk-qFo3U1.jpg">
+
+                  <img src="./wici/eeymbjFM6BfphSKqrMnbSzzKOtLOheObjY06TwCuOktgD71S0BYnF4-UDAMXZ03tcvM0QmfH7QmMpEz9uRDeVyF1RCV8eUAkyvgWOGe1JU4YJyiykloCcF9X7Jig8FAgHhkU-jc-2pgYBw3FUKq0bwvWsR39j34H0wN5ZEMysUUugQ6zNnfEq281FCoZw1b0.jpg">
+
+                  
+                  <img src="./horror/images.jpg">
+                  <img src="./tv series/5EUfHHa_jRaGkFzWYjXGEVurDgpj2_J7bozPDtK45byLSgr-s1GRkMCPSuTp_-dBcWPI9tBLb67yrla3secUvUdDILGtk9_E-p5JWSDUYC07Thep2VK_gwf4zzM_tMhmt9mfMPDElKR_Pc3eZ7cIiKDPhUHi_dzwH4QapbJRIqhSioGEbU7Wq8xYrxVs.jpg">
+                  
+                  <img src="./wici/kbzpA6bAeyzBsYCcCWrFcPPIvU8EgI7phUGxunof-wujHSAMhjaNQZQ6QSaXaE4uk8hf7jOme6VE5P_6MNN8riqJb2N1NVXHjfmR3XMp8Rrm__Hpm4KprsEFIe1zQDX7l4QOJPmkrzrlSBn6d6Nee3DMobKkCKbLkjlGNf9AVf2c-CIgX6nh7ozkLLnouNce.jpg">
+                  <img src="./tv series/pq9qhOi_oVY9EednN-Icby8neoYvSyBNgNJWi8hP0fExi-75966eygZUxY_WtKrhRBftrCgdENkavfq8K7E1sQXH7KWw3rZyXVyCu_3mfcfUNSzSljrMCYvBnXbF6JbWfxWhT4G_z6ncZXopNiEbplhDwKZ2IwGnJE1L3M_iZ7LxYDUEXU4nQtTwHv61.jpg">
+                  <img src="./horror/images (3).jpg">
+                  <img src="./tv series/eJpD1qEFLC4u0qbe27aTspHTiZWT0GEntn4cfsM8gqSUYfyW_WftZyPqZFlixQ3vV3WxObmsBuD-fxWw2ae_siabcsMpFKZ7yz7fzi9NIcpwzbbS0AIJzI1K4PekpfP1OlGlpOTMD_fzCVaQISgGtqLOtoMO4yF4DhdLeRZVgBg1NjUqheIv3kxdnpv1.jpg">
+                  <img src="./tv series/images (1).jpg">
+                  <img src="./tv series/images (2).jpg">
+                  <img src="./tv series/images.jpg">
+
+
+                  <img src="./wici/3cq6c4ixzjvueLP1DLXBO2zwfu7AAjZO5ED1fI2WDWA8gMp_SvNi33Xsj2f8DRrc9tZk-c4FIDyPpqYRS_YuvW4jO8-SmvlWVAsKf8NYX5ygmJgV3yk-LmtPoL2qF8PD0F_WMXJ-6q4z-Q-FeDEqovUMaGI-Muaw4MF8DzrGL77ViYNtT3TGt624RvgnkWSF.jpg">
+               <img src="./wici/r6n2mo2nORk67D-AHEotnn5jGkwia3hq55to1V9CjvCiCDsX9u0UGLYFi-kK-0HXpiKjgH3_JUTQ0pSMaq6N6vZOBcnklIcP9lcKYhwyW0YlvGVlcbQvLCEOUU-O9_aChfNacXnRHGMQdgu_0p5nbXgXwHnX-Jn6OXpP39ZolkHol6SCNCT5yyNic42M532o.jpg">
+                  <img src="./horror/download.webp">
+                  <img src="./wici/WKYeCQ_3PuBf3W9IUTH6YduABBtfaEpXLj9k6w_Taig4P0eg2vgDm5_RhERLuhtcQ0CLW8Z4y71Gk4worcB7nBut8wtglUyulgbcNslGw9zRCDvG5IzdOvtLf5q8ucgyRwjptjgwAWw_rJ_SFKcCMC_REU-1Zvqef9RbIUCuFHk_hIyKns9X-oqk-qFo3U1.jpg">
+                  <img src="./wici/eeymbjFM6BfphSKqrMnbSzzKOtLOheObjY06TwCuOktgD71S0BYnF4-UDAMXZ03tcvM0QmfH7QmMpEz9uRDeVyF1RCV8eUAkyvgWOGe1JU4YJyiykloCcF9X7Jig8FAgHhkU-jc-2pgYBw3FUKq0bwvWsR39j34H0wN5ZEMysUUugQ6zNnfEq281FCoZw1b0.jpg">
+                  <img src="./horror/images.jpg">
+                  <img src="./tv series/5EUfHHa_jRaGkFzWYjXGEVurDgpj2_J7bozPDtK45byLSgr-s1GRkMCPSuTp_-dBcWPI9tBLb67yrla3secUvUdDILGtk9_E-p5JWSDUYC07Thep2VK_gwf4zzM_tMhmt9mfMPDElKR_Pc3eZ7cIiKDPhUHi_dzwH4QapbJRIqhSioGEbU7Wq8xYrxVs.jpg">
+                  <img src="./tv series/download.jpg">
+                  <img src="./wici/kbzpA6bAeyzBsYCcCWrFcPPIvU8EgI7phUGxunof-wujHSAMhjaNQZQ6QSaXaE4uk8hf7jOme6VE5P_6MNN8riqJb2N1NVXHjfmR3XMp8Rrm__Hpm4KprsEFIe1zQDX7l4QOJPmkrzrlSBn6d6Nee3DMobKkCKbLkjlGNf9AVf2c-CIgX6nh7ozkLLnouNce.jpg">
+                  <img src="./tv series/pq9qhOi_oVY9EednN-Icby8neoYvSyBNgNJWi8hP0fExi-75966eygZUxY_WtKrhRBftrCgdENkavfq8K7E1sQXH7KWw3rZyXVyCu_3mfcfUNSzSljrMCYvBnXbF6JbWfxWhT4G_z6ncZXopNiEbplhDwKZ2IwGnJE1L3M_iZ7LxYDUEXU4nQtTwHv61.jpg">
+                  <img src="./horror/images (3).jpg">
+                  <img src="./tv series/eJpD1qEFLC4u0qbe27aTspHTiZWT0GEntn4cfsM8gqSUYfyW_WftZyPqZFlixQ3vV3WxObmsBuD-fxWw2ae_siabcsMpFKZ7yz7fzi9NIcpwzbbS0AIJzI1K4PekpfP1OlGlpOTMD_fzCVaQISgGtqLOtoMO4yF4DhdLeRZVgBg1NjUqheIv3kxdnpv1.jpg">
+                  <img src="./tv series/images (1).jpg">
+                  <img src="./tv series/images (2).jpg">
+                  <img src="./tv series/images.jpg">
+
+
+
+
+               
+
+      </div></div>
+      
+      </header>
+      <div class="cards">
+      
+         <div class="card">
+            <img src="./OIP.webp">
+            <div class="card-info">
+               <span><b style="font-size: 19px; color:aqua;">ALL IN ONE PLACE</b></span><br/><br/>
+               <h3 style="font-size: 23px;">The complete streaming guide</h3>
+               <p>Get personal recommendations for all your
+               favorite streaming services. We'll show you
+            where to watch movies, TV shows & sports.</p>
+
+            </div>
+
+         </div>
+         <div class="card">
+            <img src="./OIP (1).webp">
+            <div class="card-info">
+               <span><b style="font-size: 19px; color:aqua;">ONE SEARCH</b></span><br/><br/>
+               <h3 style="font-size: 23px;">Every platform in one search</h3>
+               <p>Never go back-ennd-forth between streamin
+               services again to see if a movie or TV show is
+            available. We've got you covered with one search.</p>
+            </div>
+         </div>
+         <div class="card">
+            <img src="./OIP (2).webp">
+            <div class="card-info">
+               <span><b style="font-size: 19px; color:aqua;text-align: center;">ONE WATCHLIST</b></span><br/><br/>
+               <h3 style="font-size: 23px;">Combine all your watchlist</h3>
+               <p>Create a single watchlist with every movie and
+               TV show you want to watch - covering every
+            streaming service in one list across all your
+         devices.</p>
+            </div>
+         </div>
+         </div>
+         <h2 style="color: white; margin-top: 60px;padding-left: 70px;font-size: 100px;font-weight: 400px;" id="movies">Browse movies & TV Shows</h2><br/><br/><br/>
+         <span><b style="color: white; font-size: 50px;">Top 5 movies <br/>this week</b></span><br/><br/>
+         <p style="color: white;font-size: 20px;">Check out this week's most<br/> popular movies and find out <br/>where to watch them.</p>
+         <div class="movies-section">
+            <div class="movie-card">
+            <span class="number">1</span>
+            <img src="./action/cD5q8M1ACOSpWBfYrishPE9nUimngIas7z5f_VP5VHCsgVLg8ZM7TxlXQt-FS_cWAwLtyAY4DOraiJRWJieKZqynhUrjVXDIq33KWvD6w6Cj3aKfmnDjjPHpNk_2lj-tpfAdi567TY2A_ulk3KSMcU5yizVQjyiKiMmKGknhU75sPQv0TOPAKvZWhX5wiXn.jpg">
+         </div>
+         <div class="movie-card">
+            <span class="number">2</span>
+            <img src="./horror/ueuyHMwvl34y7JzHT6Cohm-rMISxSUgc1MknNCKSy_L4ICqCzRdbprrB7fNRk2GQ4qjjH3BL8aiLKXp3t1tEJWBzjwGt8nr1xD0joSUTwvGyzJ8YWUoN6ITfHITEVtdRB0pOkx9gDdSi3ydP1NdKdgfeZ-Hzp2ZC4z3J0Pfkd9gmx3irxBJ-utPjefNm.jpg">
+         
+         </div>
+         <div class="movie-card">
+            <span class="number">3</span>
+            <img src="./tv series/vWFBZ-bWJwSlQTks30nvG2iaFLJ4lQrsmhyu9Qfs7l5RDRZZQChzVxbfHkg66MeA1LSoCprezSeyvWhcZ1KZonH2idowNeehdp-txR37cDBFsUSiruOGecok5tKrS1c5APR9rlyhi7nVbhu5Paocnj1SFHpWJZd-KZxINlAe4rtqha4knP84GiFpib593ape.jpg">
+         </div>
+         <div class="movie-card">
+            <span class="number">4</span>
+            <img src="./wici/r6n2mo2nORk67D-AHEotnn5jGkwia3hq55to1V9CjvCiCDsX9u0UGLYFi-kK-0HXpiKjgH3_JUTQ0pSMaq6N6vZOBcnklIcP9lcKYhwyW0YlvGVlcbQvLCEOUU-O9_aChfNacXnRHGMQdgu_0p5nbXgXwHnX-Jn6OXpP39ZolkHol6SCNCT5yyNic42M532o.jpg">
+         </div>
+         <div class="movie-card">
+            <span class="number">5</span>
+            <img src="./tv series/pq9qhOi_oVY9EednN-Icby8neoYvSyBNgNJWi8hP0fExi-75966eygZUxY_WtKrhRBftrCgdENkavfq8K7E1sQXH7KWw3rZyXVyCu_3mfcfUNSzSljrMCYvBnXbF6JbWfxWhT4G_z6ncZXopNiEbplhDwKZ2IwGnJE1L3M_iZ7LxYDUEXU4nQtTwHv61.jpg">
+         </div>
+         </div>
+         <span><b style="color: white; font-size: 50px;">Top 5 TV shows<br/>this week</b></span><br/><br/>
+         <p style="color: white;font-size: 20px;">Explore this week's most<br/> popular TV shows and find <br/>out where to stream them.</p>
+         <div class="movies-section">
+         <div class="movie-card">
+            <span class="number">1</span>
+            <img src="./anime/EROSkn2F8lZNaKEYu-zsLTwkD43eXnVTAJ_fqKU3T-qECEeps-YRuKB4aGjH1JXwdH-__2le8EqWYHDzTLfmIDgJmEywKo1FErbEj-RIjWOTANH0dGNTlGLy7OHzJuTkKiEaDXeLujW54f_ep_IFbOeTSuDpesKV-F-SZzus0mH_pG5L8Q0afzoGvD2hz1Io.jpg">
+
+         </div>
+         <div class="movie-card">
+            <span class="number">2</span>
+            <img src="./action/k.jpg">
+         </div>
+         <div class="movie-card">
+            <span class="number">3</span>
+            <img src="./tv series/y0ueM0KCY5R2pSYr1rXwWx1ncTJzQ1rCT8cJn0d49woEBK9mUagWxW-VGL_QHsapmwc9sYzxUig7MtYrSYICfofZ3nOoIpEVnBTplC9V86mkmRnMmKJGpG0v1kbtM5roBMpxlOPXO4IvJWGLaAE3gvcWKdxSRUpgtTx0N1SqDQaUQKneOAIi-7XUOen8.jpg">
+         </div>
+         <div class="movie-card">
+            <span class="number">4</span>
+            <img src="./horror/HxW5pAptuHbbNl94Yftg9qE41dFEqfs9SEVZ6dS25QFTd403q3wrCuVrC4tfoLCYFEyPCLxkob3D-eeEqTILOJgOAabm1UFpN9qfGRl7IZDl6gNCRLd7rb1zNqCC7RihGflhK8ZUANAAwfzw2rm321SeFDP5vXicPikwl8fup4hv78JYbYknxAAQseFCslv.jpg">
+
+         </div>
+         <div class="movie-card">
+            <span class="number">5</span>
+               <img src="./tv series/images (2).jpg">
+         </div>
+            </div>
+            <span><b style="color: white; font-size: 50px;" id="series">Top 5 TV series<br/>this week</b></span><br/><br/>
+         <p style="color: white;font-size: 20px;">Explore this week's most<br/> popular TV shows and find <br/>out where to stream them.</p>
+         <div class="movies-section">
+         <div class="movie-card">
+            <span class="number">1</span>
+            <img src="./tv series/images (7).jpg">
+            </div>
+            <div class="movie-card">
+               <span class="number">2</span>
+               <img src="./tv series/eJpD1qEFLC4u0qbe27aTspHTiZWT0GEntn4cfsM8gqSUYfyW_WftZyPqZFlixQ3vV3WxObmsBuD-fxWw2ae_siabcsMpFKZ7yz7fzi9NIcpwzbbS0AIJzI1K4PekpfP1OlGlpOTMD_fzCVaQISgGtqLOtoMO4yF4DhdLeRZVgBg1NjUqheIv3kxdnpv1.jpg">
+
+            </div>
+            <div class="movie-card">
+               <span class="number">3</span>
+               <img src="./tv series/images (1).jpg">
+            </div>
+            <div class="movie-card">
+               <span class="number">4</span>
+               <img src="./tv series/images.jpg">
+            </div>
+            <div class="movie-card">
+               <span class="number">5</span>
+               <img src="./tv series/y0ueM0KCY5R2pSYr1rXwWx1ncTJzQ1rCT8cJn0d49woEBK9mUagWxW-VGL_QHsapmwc9sYzxUig7MtYrSYICfofZ3nOoIpEVnBTplC9V86mkmRnMmKJGpG0v1kbtM5roBMpxlOPXO4IvJWGLaAE3gvcWKdxSRUpgtTx0N1SqDQaUQKneOAIi-7XUOen8.jpg">
+            </div>
+         </div>
+         <footer>
+            <h2>LeekiWatch</h2>
+            <span>The Streaming Guide</span>
+            <p>&copy; 2026 Leekiwatch All External content remains the property of the rightful owner.</p>
+            <div class="footer">
+            <div class="footer-content">
+            <h2>Top 5 movies</h2>
+            <p>The Gray Man</p>
+            <p>September 8</p>
+            <p>Just Last Of Us</p>
+            <p>Blade Runner</p>
+            <p>Wednesday</p>
+         </div>
+         <div class="footer-content">
+            <h2>Top 5 TV shows</h2>
+            <p>The Wild Robot</p>
+            <p>Extraction</p>
+            <p>Stranger Things</p>
+            <p>Talk To Me</p>
+            <p>American Psycho</p>
+         </div>
+         <div class="footer-content">
+            <h2>Top 5 TV series</h2>
+            <p>Furious</p>
+            <p>The Last Of Us</p>
+            <p>Cnrema</p>
+            <p>Trying</p>
+            <p>Stranger Things</p>
+         </div></div>
+            
+         </footer>
+         
+      
+
+   </body>
+</html>
